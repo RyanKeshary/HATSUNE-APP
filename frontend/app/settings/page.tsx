@@ -60,6 +60,11 @@ export default function SettingsPage() {
       setStatusMsg("Settings saved to database.");
       queryClient.invalidateQueries({ queryKey: ["settings"] });
     },
+    onError: (err) => {
+      setStatusMsg(
+        err instanceof Error ? err.message : "Failed to save settings."
+      );
+    },
   });
 
   const resetMutation = useMutation({
@@ -70,24 +75,36 @@ export default function SettingsPage() {
       );
       queryClient.invalidateQueries();
     },
+    onError: (err) => {
+      setStatusMsg(
+        err instanceof Error ? err.message : "Failed to reset user data."
+      );
+    },
   });
 
   const handleExportAll = async () => {
-    const [vocab, history, analytics] = await Promise.all([
-      hatsuneApi.getVocabulary(),
-      hatsuneApi.getHistory(200),
-      hatsuneApi.getAnalyticsSummary(),
-    ]);
-    const blob = new Blob(
-      [JSON.stringify({ vocab, history, analytics }, null, 2)],
-      { type: "application/json" }
-    );
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "hatsune_full_export.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const [vocab, history, analytics] = await Promise.all([
+        hatsuneApi.getVocabulary(),
+        hatsuneApi.getHistory(200),
+        hatsuneApi.getAnalyticsSummary(),
+      ]);
+      const blob = new Blob(
+        [JSON.stringify({ vocab, history, analytics }, null, 2)],
+        { type: "application/json" }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hatsune_full_export.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatusMsg("Full data export downloaded.");
+    } catch (err) {
+      setStatusMsg(
+        err instanceof Error ? err.message : "Failed to export data."
+      );
+    }
   };
 
   const handleDeleteData = () => {

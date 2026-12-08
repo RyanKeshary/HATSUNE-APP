@@ -83,6 +83,11 @@ export default function DashboardPage() {
       }
       return sim;
     },
+    onError: (err) => {
+      setPredError(
+        err instanceof Error ? err.message : "Simulation failed"
+      );
+    },
   });
 
   const activeMuscleMeta =

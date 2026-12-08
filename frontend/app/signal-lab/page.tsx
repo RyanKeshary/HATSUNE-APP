@@ -316,6 +316,13 @@ export default function SignalLabPage() {
               <span>Export</span>
             </button>
           </div>
+          {runPipelineMutation.isError && (
+            <p className="text-xs text-neuro-orange">
+              {runPipelineMutation.error instanceof Error
+                ? runPipelineMutation.error.message
+                : "Signal processing failed."}
+            </p>
+          )}
         </div>
 
         {/* Right: Waveforms + Features */}

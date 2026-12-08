@@ -115,11 +115,18 @@ export default function CommunicationPage() {
       return;
     }
     if (!sessionId) {
-      const res = await hatsuneApi.createCommSession({
-        source_type: sourceType,
-        language,
-      });
-      setSessionId(res.session_id);
+      try {
+        const res = await hatsuneApi.createCommSession({
+          source_type: sourceType,
+          language,
+        });
+        setSessionId(res.session_id);
+      } catch (err) {
+        setErrorMsg(
+          err instanceof Error ? err.message : "Failed to start session"
+        );
+        return;
+      }
     }
     setIsSimulating(true);
     await runSingleStep(targetWord);

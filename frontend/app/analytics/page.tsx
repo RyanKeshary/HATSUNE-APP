@@ -21,7 +21,7 @@ import { hatsuneApi } from "@/lib/api";
 export default function AnalyticsPage() {
   const [dateFilter, setDateFilter] = useState<"all" | "7d" | "24h">("all");
 
-  const { data: summary, isLoading } = useQuery({
+  const { data: summary, isLoading, isError, error } = useQuery({
     queryKey: ["analytics-summary"],
     queryFn: hatsuneApi.getAnalyticsSummary,
   });
@@ -139,6 +139,10 @@ export default function AnalyticsPage() {
       {isLoading ? (
         <div className="neuro-panel p-10 text-center text-xs text-neuro-muted">
           Loading analytics...
+        </div>
+      ) : isError ? (
+        <div className="neuro-panel p-10 text-center text-xs text-neuro-orange">
+          {error instanceof Error ? error.message : "Failed to load analytics."}
         </div>
       ) : !hasData ? (
         <div className="neuro-panel p-12 text-center space-y-2">

@@ -35,7 +35,7 @@ export default function VocabularyPage() {
   const [editPhrase, setEditPhrase] = useState("");
   const [editCategory, setEditCategory] = useState(CATEGORIES[0]);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["vocabulary"],
     queryFn: hatsuneApi.getVocabulary,
   });
@@ -69,15 +69,21 @@ export default function VocabularyPage() {
       }),
     onSuccess: () => {
       setEditingId(null);
+      setErrorMsg(null);
       queryClient.invalidateQueries({ queryKey: ["vocabulary"] });
     },
+    onError: (err) =>
+      setErrorMsg(err instanceof Error ? err.message : "Failed to update word"),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id: number) => hatsuneApi.deleteVocabulary(id),
     onSuccess: () => {
+      setErrorMsg(null);
       queryClient.invalidateQueries({ queryKey: ["vocabulary"] });
     },
+    onError: (err) =>
+      setErrorMsg(err instanceof Error ? err.message : "Failed to delete word"),
   });
 
   const filteredItems = useMemo(() => {
@@ -203,6 +209,10 @@ export default function VocabularyPage() {
           <div className="space-y-3">
             {isLoading ? (
               <p className="text-xs text-neuro-muted">Loading vocabulary...</p>
+            ) : isError ? (
+              <div className="neuro-panel p-8 text-center text-xs text-neuro-orange">
+                {error instanceof Error ? error.message : "Failed to load vocabulary."}
+              </div>
             ) : filteredItems.length === 0 ? (
               <div className="neuro-panel p-8 text-center text-xs text-neuro-muted">
                 No vocabulary items match your filter.

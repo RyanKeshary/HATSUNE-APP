@@ -18,7 +18,7 @@ export default function CalibrationPage() {
   const [selectedWord, setSelectedWord] = useState("HELLO");
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
 
-  const { data: calStatus, isLoading } = useQuery({
+  const { data: calStatus, isLoading, isError, error } = useQuery({
     queryKey: ["calibration-status"],
     queryFn: hatsuneApi.getCalibrationStatus,
   });
@@ -37,13 +37,24 @@ export default function CalibrationPage() {
       queryClient.invalidateQueries({ queryKey: ["calibration-status"] });
       queryClient.invalidateQueries({ queryKey: ["vocabulary"] });
     },
+    onError: (err) => {
+      setFeedbackMsg(
+        err instanceof Error ? err.message : "Failed to record calibration sample."
+      );
+    },
   });
 
   const deleteSampleMutation = useMutation({
     mutationFn: (id: number) => hatsuneApi.deleteCalibrationSample(id),
     onSuccess: () => {
+      setFeedbackMsg("Calibration sample deleted.");
       queryClient.invalidateQueries({ queryKey: ["calibration-status"] });
       queryClient.invalidateQueries({ queryKey: ["vocabulary"] });
+    },
+    onError: (err) => {
+      setFeedbackMsg(
+        err instanceof Error ? err.message : "Failed to delete calibration sample."
+      );
     },
   });
 
@@ -58,6 +69,11 @@ export default function CalibrationPage() {
         "Model retrained with persisted calibration samples and activated."
       );
       queryClient.invalidateQueries({ queryKey: ["model-status"] });
+    },
+    onError: (err) => {
+      setFeedbackMsg(
+        err instanceof Error ? err.message : "Failed to retrain model."
+      );
     },
   });
 
@@ -112,6 +128,10 @@ export default function CalibrationPage() {
 
           {isLoading ? (
             <p className="text-xs text-neuro-muted">Loading calibration data...</p>
+          ) : isError ? (
+            <p className="text-xs text-neuro-orange">
+              {error instanceof Error ? error.message : "Failed to load calibration data."}
+            </p>
           ) : (
             <div className="space-y-2">
               {(calStatus?.words ?? []).map((w) => {

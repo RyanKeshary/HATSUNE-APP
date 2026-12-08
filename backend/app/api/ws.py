@@ -23,7 +23,7 @@ async def signal_stream_ws(websocket: WebSocket):
                 cmd = json.loads(raw_msg)
                 if isinstance(cmd, dict) and cmd.get("word"):
                     target_word = str(cmd["word"]).upper()
-            except asyncio.TimeoutError:
+            except (asyncio.TimeoutError, json.JSONDecodeError):
                 pass
 
             packet = _synthetic_source.acquire(
