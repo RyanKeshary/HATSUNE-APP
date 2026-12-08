@@ -1,5 +1,5 @@
 const WS_BASE_URL =
-  process.env.NEXT_PUBLIC_WS_URL?.replace(/\/$/, "") || "ws://127.0.0.1:8000";
+  process.env.NEXT_PUBLIC_WS_URL?.replace(/\/$/, "") || "wss://hatsune-backend-8owt.onrender.com";
 
 export type WebSocketStatus = "disconnected" | "connecting" | "connected" | "error";
 

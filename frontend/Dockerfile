@@ -5,8 +5,8 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-ARG NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
-ARG NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000
+ARG NEXT_PUBLIC_API_URL=https://hatsune-backend-8owt.onrender.com
+ARG NEXT_PUBLIC_WS_URL=wss://hatsune-backend-8owt.onrender.com
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL
 

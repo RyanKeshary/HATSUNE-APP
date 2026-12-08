@@ -15,7 +15,7 @@ import type {
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
-  "http://127.0.0.1:8000";
+  "https://hatsune-backend-8owt.onrender.com";
 
 export class ApiError extends Error {
   status: number;
