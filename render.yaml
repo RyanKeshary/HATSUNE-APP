@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hatsune-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///./data/hatsune.db
+      - key: CORS_ORIGINS
+        value: '["http://localhost:3000","https://hatsune.vercel.app"]'

@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f5f3ee;
+  --bg-surface: #faf9f6;
+  --bg-elevated: #faf9f6;
+  --accent-cyan: #00d5f2;
+  --accent-blue: #2563eb;
+  --text-primary: #0b0e14;
+  --text-muted: #475569;
+  --status-alert: #d96b27;
+  --border-ink: #0b0e14;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle editorial drafting grid */
+.neuro-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 14, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 14, 20, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Crisp Graphic-Novel Panel */
+.neuro-panel {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--border-ink);
+  box-shadow: 5px 5px 0px var(--border-ink);
+  border-radius: 0px;
+}
+
+.neuro-panel-elevated {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 2px solid var(--border-ink);
+  box-shadow: 6px 6px 0px var(--accent-cyan);
+  border-radius: 0px;
+}
+
+/* Map legacy translucent white borders in inner pages to crisp ink borders */
+.ink-theme .border-white\/10,
+.ink-theme .border-white\/15,
+.ink-theme .border-white\/5 {
+  border-color: rgba(11, 14, 20, 0.28) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f3ee;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0b0e14;
+}
