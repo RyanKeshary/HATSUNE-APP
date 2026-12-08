@@ -242,7 +242,8 @@ export default function VocabularyPage() {
                             onClick={() =>
                               updateMutation.mutate({ id: item.id })
                             }
-                            className="text-cyan-400 hover:text-cyan-300"
+                            disabled={updateMutation.isPending}
+                            className="text-cyan-400 hover:text-cyan-300 disabled:opacity-50"
                             aria-label="Save edit"
                           >
                             <Check className="h-4 w-4" />
@@ -269,7 +270,8 @@ export default function VocabularyPage() {
                           <button
                             type="button"
                             onClick={() => handleDelete(item)}
-                            className="text-neuro-muted hover:text-neuro-orange"
+                            disabled={deleteMutation.isPending}
+                            className="text-neuro-muted hover:text-neuro-orange disabled:opacity-50"
                             aria-label={`Delete ${item.word}`}
                           >
                             <Trash2 className="h-4 w-4" />

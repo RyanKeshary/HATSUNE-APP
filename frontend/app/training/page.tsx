@@ -194,7 +194,8 @@ export default function TrainingPage() {
                       <button
                         type="button"
                         onClick={() => activateMutation.mutate(m.model_id)}
-                        className="rounded border border-cyan-400/40 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-mono text-cyan-400 hover:bg-cyan-400/20"
+                        disabled={activateMutation.isPending}
+                        className="rounded border border-cyan-400/40 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-mono text-cyan-400 hover:bg-cyan-400/20 disabled:opacity-50"
                       >
                         {modelStatus?.active_model?.id === m.model_id
                           ? "Active"

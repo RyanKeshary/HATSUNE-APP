@@ -267,8 +267,9 @@ export default function CalibrationPage() {
                     <button
                       type="button"
                       onClick={() => deleteSampleMutation.mutate(s.id)}
+                      disabled={deleteSampleMutation.isPending}
                       aria-label={`Delete sample ${s.id}`}
-                      className="text-neuro-muted hover:text-neuro-orange"
+                      className="text-neuro-muted hover:text-neuro-orange disabled:opacity-50"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
