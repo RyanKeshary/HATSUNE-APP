@@ -10,4 +10,4 @@ services:
       - key: DATABASE_URL
         value: sqlite:///./data/hatsune.db
       - key: CORS_ORIGINS
-        value: '["http://localhost:3000","https://hatsune.vercel.app"]'
+        value: '["http://localhost:3000","https://hatsune.vercel.app","https://hatsune-app.vercel.app"]'
